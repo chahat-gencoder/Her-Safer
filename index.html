@@ -157,6 +157,7 @@
       </symbol>
     </defs>
   </svg>
+
   <!-- ==================== MAIN NAVBAR (Home & About) ==================== -->
   <header id="main-navbar" class="sticky top-0 z-40 w-full bg-white/90 backdrop-blur-md border-b border-orange-100 shadow-sm">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between">
@@ -186,7 +187,140 @@
       </nav>
     </div>
   </header>
-  <!-- Bottom 3 Feature Cards -->
+
+  <!-- ==================== INNER PAGE HEADER (Auth / Family / Journey / Routes / SOS) ==================== -->
+  <header id="inner-header" class="hidden max-w-md mx-auto px-4 pt-5 pb-1 flex items-center justify-between">
+    <button onclick="goBack()" class="inline-flex items-center gap-1.5 text-xs font-bold text-[#0A1B5E] bg-white px-3.5 py-2 rounded-full border border-orange-100 shadow-sm hover:bg-orange-50 transition-colors">
+      &larr; Back
+    </button>
+    <button onclick="showPage('home')" class="flex flex-col items-center leading-none focus:outline-none" aria-label="Go Home">
+      <svg class="w-8 h-8" aria-hidden="true"><use href="#her-safar-logo"></use></svg>
+      <span class="font-extrabold text-[10px] tracking-tight mt-0.5">
+        <span class="text-[#0A1B5E]">Her</span> <span class="text-[#FF7A00]">Safar</span>
+      </span>
+    </button>
+    <button onclick="showPage('sos')" class="text-xs font-extrabold text-white bg-[#D32F2F] px-3.5 py-2 rounded-full shadow-sm hover:brightness-110 transition-all">
+      SOS
+    </button>
+  </header>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="fixed top-5 left-1/2 -translate-x-1/2 z-[80] w-full max-w-xs px-4 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- ==================== MAIN PAGES ==================== -->
+  <main class="pb-24">
+
+    <!-- PAGE 1: HOME / WELCOME -->
+    <section id="page-home" class="page-view active">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 pt-8 sm:pt-12">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <!-- Hero Left -->
+          <div class="lg:col-span-6 space-y-5">
+            <h1 class="font-extrabold text-4xl sm:text-5xl lg:text-[3.3rem] leading-[1.1] tracking-tight">
+              <span class="block text-[#0A1B5E]">Welcome to</span>
+              <span class="block text-[#FF8A00]">Her Safar</span>
+            </h1>
+
+            <p class="text-lg sm:text-xl font-bold text-[#0A1B5E]">Your Safety Is Our Priority</p>
+
+            <p class="text-slate-600 text-sm sm:text-base leading-relaxed max-w-lg">
+              Safe routes, live tracking and instant support for girls - travel with confidence, anywhere, anytime.
+            </p>
+
+            <!-- CTA Buttons -->
+            <div class="flex flex-wrap items-center gap-3 pt-1">
+              <button onclick="showPage('sos')" class="inline-flex items-center gap-2.5 pl-2 pr-5 py-2 rounded-full bg-white border-2 border-[#D32F2F] shadow-md hover:bg-red-50 transition-all active:scale-95">
+                <span class="w-9 h-9 rounded-full bg-[#D32F2F] text-white text-[11px] font-extrabold flex items-center justify-center">SOS</span>
+                <span class="font-bold text-[#D32F2F] text-sm sm:text-base">SOS Emergency</span>
+              </button>
+
+              <button onclick="showPage('journey')" class="btn-orange px-6 py-3 rounded-full font-bold text-sm sm:text-base">
+                Plan Safe Route &rarr;
+              </button>
+            </div>
+
+            <!-- 2 Small Feature Pills -->
+            <div class="flex flex-wrap gap-3 pt-2">
+              <button onclick="showPage('family')" class="flex items-center gap-2.5 bg-white px-4 py-2.5 rounded-2xl shadow-sm border border-emerald-100 text-left hover:border-emerald-300 transition-all">
+                <span class="w-9 h-9 rounded-full bg-emerald-50 text-[#1BA94F] flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a2 2 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><circle cx="12" cy="11" r="3"/></svg>
+                </span>
+                <div>
+                  <p class="text-xs font-bold text-[#0A1B5E] leading-tight">Live Location Shared</p>
+                  <p class="text-[11px] text-slate-500">With your trusted contacts</p>
+                </div>
+              </button>
+
+              <button onclick="showPage('journey')" class="flex items-center gap-2.5 bg-white px-4 py-2.5 rounded-2xl shadow-sm border border-orange-100 text-left hover:border-orange-300 transition-all">
+                <span class="w-9 h-9 rounded-full bg-orange-50 text-[#FF8A00] flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                </span>
+                <div>
+                  <p class="text-xs font-bold text-[#0A1B5E] leading-tight">Verified Safe Routes</p>
+                  <p class="text-[11px] text-slate-500">Well-lit &amp; crowd-safe paths</p>
+                </div>
+              </button>
+            </div>
+          </div>
+
+          <!-- Hero Right: Tilted Map Illustration Card -->
+          <div class="lg:col-span-6">
+            <div class="map-tilt card-white p-3 sm:p-4 bg-white relative max-w-xl mx-auto">
+              <div class="relative rounded-2xl overflow-hidden bg-slate-100 aspect-[4/3]">
+                <svg viewBox="0 0 560 420" class="w-full h-full" aria-label="Safe and unsafe route map preview">
+                  <rect width="560" height="420" fill="#F1F5F9" />
+                  <!-- Green park shapes -->
+                  <path d="M18 35 Q90 15 128 96 Q98 165 24 135 Z" fill="#DCFCE7" />
+                  <path d="M395 218 Q488 188 538 268 Q508 345 415 316 Z" fill="#DCFCE7" />
+                  <!-- Main roads -->
+                  <g stroke="#FFFFFF" stroke-width="11" stroke-linecap="round">
+                    <line x1="0" y1="95" x2="560" y2="145" />
+                    <line x1="0" y1="245" x2="560" y2="200" />
+                    <line x1="0" y1="355" x2="560" y2="335" />
+                    <line x1="125" y1="0" x2="155" y2="420" />
+                    <line x1="295" y1="0" x2="265" y2="420" />
+                    <line x1="445" y1="0" x2="415" y2="420" />
+                  </g>
+                  <!-- Dashed Red/Orange Unsafe Route -->
+                  <path d="M115 342 C195 312, 345 282, 418 158" fill="none" stroke="#FF7A00" stroke-width="5" class="route-dash" stroke-linecap="round" />
+                  <!-- Solid Green Safe Route -->
+                  <path d="M115 342 C152 250, 215 215, 295 120" fill="none" stroke="#1BA94F" stroke-width="14" stroke-opacity="0.2" stroke-linecap="round" />
+                  <path d="M115 342 C152 250, 215 215, 295 120" fill="none" stroke="#1BA94F" stroke-width="6.5" stroke-linecap="round" />
+                  <!-- Start pin -->
+                  <circle cx="115" cy="342" r="10" fill="#0A1B5E" stroke="#FFFFFF" stroke-width="3" />
+                  <!-- Destination pin -->
+                  <circle cx="295" cy="120" r="10" fill="#1BA94F" stroke="#FFFFFF" stroke-width="3" />
+                  <!-- Unsafe X pin -->
+                  <circle cx="418" cy="158" r="11" fill="#D32F2F" stroke="#FFFFFF" stroke-width="2.5" />
+                  <path d="M414 154 L422 162 M422 154 L414 162" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" />
+                </svg>
+
+                <!-- Floating pills -->
+                <div class="absolute top-3 left-3 bg-white/95 rounded-2xl px-3 py-2 shadow-md border border-emerald-100 flex items-center gap-2">
+                  <span class="w-6 h-6 rounded-full bg-emerald-100 text-[#1BA94F] text-xs font-extrabold flex items-center justify-center">&#10003;</span>
+                  <div>
+                    <p class="text-[11px] font-bold text-[#0A1B5E] leading-tight">Safe Route Found</p>
+                    <p class="text-[9.5px] text-slate-500">2.4 km &bull; 5 min &bull; Well-lit road</p>
+                  </div>
+                </div>
+
+                <div class="absolute top-14 right-14 bg-white/95 px-2.5 py-1 rounded-full shadow border border-emerald-200 text-[10px] font-bold text-[#1BA94F]">
+                  Safe Route
+                </div>
+
+                <div class="absolute top-1/2 right-3 bg-white/95 px-2.5 py-1 rounded-full shadow border border-orange-200 text-[10px] font-bold text-[#FF7A00]">
+                  &#9888; Unsafe Route
+                </div>
+
+                <div class="absolute bottom-3 right-3 bg-white/95 rounded-2xl px-3 py-1.5 shadow-md border border-blue-100 text-[10px] font-bold text-[#0A1B5E]">
+                  &#128205; Live Location Shared
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom 3 Feature Cards -->
         <div class="mt-14 grid grid-cols-1 md:grid-cols-3 gap-6">
           <div class="card-white p-7 text-center flex flex-col items-center">
             <div class="w-14 h-14 rounded-2xl bg-orange-50 text-[#FF8A00] flex items-center justify-center mb-4">
@@ -216,8 +350,9 @@
           </div>
         </div>
       </div>
-</section>
-  <!-- PAGE 2: ABOUT -->
+    </section>
+
+    <!-- PAGE 2: ABOUT -->
     <section id="page-about" class="page-view">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 pt-8 sm:pt-12">
         <div class="max-w-3xl space-y-4">
@@ -380,6 +515,7 @@
         </div>
       </div>
     </section>
+    
     <!-- PAGE 5: ADD TO FAMILY -->
     <section id="page-family" class="page-view">
       <div class="max-w-md mx-auto px-4 pt-5">
@@ -468,6 +604,7 @@
         </div>
       </div>
     </section>
+    
     <!-- PAGE 7: ROUTES RESULT (Same Destination, Different Routes on Google Maps) -->
     <section id="page-routes" class="page-view">
       <div class="max-w-md mx-auto px-4 pt-5 space-y-4">
@@ -521,6 +658,7 @@
             </button>
           </div>
         </div>
+        
         <!-- Big Round Red SOS Button -->
         <div class="pt-4 pb-2 flex flex-col items-center">
           <button onclick="showPage('sos')" class="sos-big-btn w-32 h-32 rounded-full text-white flex flex-col items-center justify-center focus:outline-none">
@@ -593,7 +731,8 @@
         </div>
       </div>
     </section>
-</main>
+  </main>
+ 
   <!-- ==================== FIXED 44x44 AI AGENT BUTTON (NO VOICE / NO PERMISSIONS) ==================== -->
   <button id="ai-agent-btn" onclick="openHelpPopup()" class="fixed bottom-4 right-4 z-50 w-[44px] h-[44px] rounded-full bg-[#D32F2F] text-white shadow-md flex items-center justify-center hover:bg-[#B71C1C] active:scale-95 transition-colors" aria-label="Route Help">
     <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
@@ -640,7 +779,7 @@
         </button>
       </div>
     </div>
-  </div>
+  </div>  
   <!-- ==================== SOS 3-SECOND SENDING OVERLAY ==================== -->
   <div id="sos-sending-overlay" class="hidden fixed inset-0 z-[75] bg-[#0A1B5E]/90 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-sm w-full p-6 text-center space-y-4 shadow-2xl">
@@ -1064,7 +1203,7 @@
       } else {
         answerBox.textContent = 'Red Route is Unsafe. It has Poor Lighting, Dark Lane and Less People. Avoid Red Route at Night.';
       }
-    }
+          }
     // Initialize app
     renderFamily();
     renderSOSHistory();
